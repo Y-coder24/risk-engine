@@ -594,7 +594,7 @@ with tab4:
 
     summary_df = scenario_summary_table(hist_results, hypo_results)
     st.dataframe(
-        summary_df.style.applymap(
+        summary_df.style.map(
             lambda v: "color: #f87171" if "-" in str(v) and "$" in str(v) else "",
         ),
         use_container_width=True,
