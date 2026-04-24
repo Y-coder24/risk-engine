@@ -1,5 +1,7 @@
 # 📊 Multi-Asset Risk Engine
 
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://y-coder24-risk-engine-dashboardapp-6ylpa8.streamlit.app/)
+
 > End-to-end portfolio risk management system covering Market Risk, Credit Risk, Factor Decomposition, and Stress Testing — deployed as an interactive Streamlit dashboard.
 
 ---
