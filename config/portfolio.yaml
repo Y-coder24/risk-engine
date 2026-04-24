@@ -1,0 +1,57 @@
+# Portfolio Configuration
+# Edit tickers and weights to customize your portfolio
+
+portfolio:
+  name: "Multi-Asset Risk Portfolio"
+  tickers:
+    - SPY    # S&P 500 ETF
+    - QQQ    # Nasdaq ETF
+    - TLT    # 20yr Treasury ETF
+    - GLD    # Gold ETF
+    - EEM    # Emerging Markets ETF
+  weights:
+    - 0.35
+    - 0.25
+    - 0.20
+    - 0.10
+    - 0.10
+  initial_value: 1_000_000  # USD
+
+data:
+  start_date: "2010-01-01"
+  end_date: "2024-12-31"
+  frequency: "daily"
+
+risk_params:
+  confidence_levels: [0.95, 0.99]
+  var_window: 252          # rolling window for historical VaR (trading days)
+  mc_simulations: 10000    # Monte Carlo paths
+  mc_horizon: 1            # days ahead
+  ewma_lambda: 0.94        # RiskMetrics decay factor
+
+stress_scenarios:
+  - name: "2008 Financial Crisis"
+    start: "2008-09-01"
+    end: "2009-03-31"
+  - name: "COVID-19 Crash"
+    start: "2020-02-01"
+    end: "2020-04-30"
+  - name: "2022 Rate Hike Shock"
+    start: "2022-01-01"
+    end: "2022-12-31"
+
+hypothetical_scenarios:
+  - name: "Equity -30%, Rates +200bps"
+    shocks:
+      SPY: -0.30
+      QQQ: -0.35
+      TLT: -0.15
+      GLD: 0.05
+      EEM: -0.25
+  - name: "Stagflation"
+    shocks:
+      SPY: -0.20
+      QQQ: -0.25
+      TLT: -0.10
+      GLD: 0.15
+      EEM: -0.15
